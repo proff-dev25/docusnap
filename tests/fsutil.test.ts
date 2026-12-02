@@ -13,14 +13,23 @@ describe('glob matching', () => {
     expect(matchGlob('src/app.ts', 'src/**/*.ts')).toBe(true);
   });
 
-  it('walks mockflow-api style trees when pointed at open-source/mockflow-api', () => {
-    const root = resolve(__dirname, '../../mockflow-api');
-    const files = walkFiles(
-      root,
-      ['**/routes/**/*.{ts,js}', '**/server/src/**/*.{ts,js}', '**/server/**/app.{ts,js}'],
+  it('walks in-repo fixture trees (Express + MERN-style globs)', () => {
+    const expressRoot = resolve(__dirname, '../fixtures/express-sample');
+    const expressFiles = walkFiles(
+      expressRoot,
+      ['**/routes/**/*.{ts,js}', '**/src/**/app.{ts,js}', 'src/**/*.{ts,js}'],
       ['**/node_modules/**', '**/dist/**'],
     );
-    expect(files.some((f) => f.includes('mocks.ts'))).toBe(true);
-    expect(files.some((f) => f.includes('app.ts'))).toBe(true);
+    expect(expressFiles.some((f) => f.includes('users.ts'))).toBe(true);
+    expect(expressFiles.some((f) => f.includes('app.ts'))).toBe(true);
+
+    const mernRoot = resolve(__dirname, '../fixtures/mern-monorepo');
+    const mernFiles = walkFiles(
+      mernRoot,
+      ['**/routes/**/*.{ts,js}', '**/apps/api/**/*.{ts,js}'],
+      ['**/node_modules/**', '**/dist/**'],
+    );
+    expect(mernFiles.some((f) => f.includes('items.ts'))).toBe(true);
+    expect(mernFiles.some((f) => f.includes('app.ts'))).toBe(true);
   });
 });

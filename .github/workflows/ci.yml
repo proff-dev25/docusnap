@@ -32,4 +32,18 @@ jobs:
       - name: Regenerate express fixture docs
         run: docusnap generate -C fixtures/express-sample -o API_README.md
       - name: Ensure fixture docs committed
-        run: git diff --exit-code -- fixtures/express-sample/API_README.md
+        run: |
+          # Absolute Project/vscode paths (and spaces in them) plus Generated timestamps
+          # differ by machine — normalize those before comparing semantic content.
+          normalize() {
+            sed -E \
+              -e 's#vscode://file[^)]*fixtures/express-sample#vscode://file/PROJECT_ROOT/fixtures/express-sample#g' \
+              -e 's#`[^`]*fixtures/express-sample`#`PROJECT_ROOT/fixtures/express-sample`#g' \
+              -e 's#\| \*\*Generated\*\* \| [^|]+ \|#| **Generated** | TIMESTAMP |#g'
+          }
+          git show HEAD:fixtures/express-sample/API_README.md | normalize > /tmp/docusnap-old.md
+          normalize < fixtures/express-sample/API_README.md > /tmp/docusnap-new.md
+          if ! diff -u /tmp/docusnap-old.md /tmp/docusnap-new.md; then
+            echo "::error::Express fixture docs drifted beyond machine-specific paths/timestamps. Run docusnap generate -C fixtures/express-sample and commit."
+            exit 1
+          fi
