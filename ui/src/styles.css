@@ -246,9 +246,12 @@ a {
 }
 
 .page-doc {
-  max-width: 46rem;
+  max-width: 48rem;
+  width: 100%;
+  margin-inline: auto;
   display: grid;
-  gap: 1.6rem;
+  gap: 1.75rem;
+  padding-inline: 0.25rem;
 }
 
 .page-doc h2 {
