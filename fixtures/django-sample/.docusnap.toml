@@ -1,0 +1,3 @@
+title = "Django Sample"
+include_prisma = false
+monorepo = false

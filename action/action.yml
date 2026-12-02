@@ -1,0 +1,44 @@
+name: DocuSnap stale docs check
+description: Regenerate project docs with DocuSnap and fail if Markdown drifted
+author: Anik Paul
+branding:
+  icon: book-open
+  color: green
+
+inputs:
+  project-path:
+    description: Path to the project to scan (relative to workspace)
+    required: false
+    default: '.'
+  output:
+    description: Markdown output path relative to project-path
+    required: false
+    default: API_README.md
+  docusnap-version:
+    description: npm package version or path (default uses repo CLI after npm ci)
+    required: false
+    default: ''
+
+runs:
+  using: composite
+  steps:
+    - name: Install DocuSnap CLI
+      shell: bash
+      working-directory: ${{ github.action_path }}/..
+      run: |
+        npm ci
+        npm run build
+        npm link
+
+    - name: Generate docs
+      shell: bash
+      working-directory: ${{ github.workspace }}/${{ inputs.project-path }}
+      run: |
+        docusnap generate -o "${{ inputs.output }}"
+
+    - name: Fail if docs are stale
+      shell: bash
+      working-directory: ${{ github.workspace }}/${{ inputs.project-path }}
+      run: |
+        git diff --exit-code -- "${{ inputs.output }}" \
+          || (echo "::error::DocuSnap docs are stale. Run docusnap generate and commit ${{ inputs.output }}." && exit 1)

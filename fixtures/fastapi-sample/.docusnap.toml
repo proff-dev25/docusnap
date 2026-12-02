@@ -1,0 +1,3 @@
+title = "FastAPI Sample"
+include_prisma = false
+monorepo = false

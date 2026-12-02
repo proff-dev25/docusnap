@@ -1,0 +1,14 @@
+title = "Express Sample API"
+base_url = "http://localhost:3000"
+output = "API_README.md"
+group_by = "path"
+include_prisma = true
+prisma_schema = "prisma/schema.prisma"
+
+include_globs =
+  - "src/**/*.ts"
+  - "src/*.ts"
+
+exclude_globs =
+  - "**/node_modules/**"
+  - "**/*.test.*"

@@ -1,0 +1,21 @@
+title = "API Reference"
+base_url = "http://localhost:3000"
+output = "API_README.md"
+group_by = "path"              # path | file
+include_prisma = true
+prisma_schema = "prisma/schema.prisma"
+monorepo = true                # also scan apps/*, packages/*, api, web, …
+
+# Defaults already cover Express/Nest/Next/Laravel/FastAPI/Django.
+# Uncomment to override:
+# include_globs =
+#   - "**/routes/**/*.{ts,js,php}"
+#   - "**/app/**/route.{ts,tsx}"
+#   - "**/*.py"
+
+exclude_globs =
+  - "**/node_modules/**"
+  - "**/vendor/**"
+  - "**/dist/**"
+  - "**/*.test.*"
+  - "**/*.spec.*"

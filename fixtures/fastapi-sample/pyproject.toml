@@ -1,0 +1,4 @@
+[project]
+name = "fastapi-sample"
+version = "0.1.0"
+description = "Minimal FastAPI app for DocuSnap fixtures"

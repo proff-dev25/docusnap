@@ -1,0 +1,3 @@
+title = "Laravel Sample API"
+include_prisma = false
+monorepo = false

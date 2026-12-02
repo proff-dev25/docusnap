@@ -1,0 +1,3 @@
+title = "Next Sample API"
+output = "API_README.md"
+include_prisma = false

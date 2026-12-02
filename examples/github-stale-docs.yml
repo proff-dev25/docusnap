@@ -1,0 +1,25 @@
+# Drop this into your app repo as .github/workflows/docusnap.yml
+# after npm installing / linking DocuSnap (or point at a local clone).
+name: DocuSnap docs
+
+on:
+  pull_request:
+  push:
+    branches: [main, master]
+
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: Install DocuSnap
+        run: npm install -g docusnap || npm install ./path-to-docusnap
+      - name: Generate
+        run: docusnap generate -o API_README.md
+      - name: Fail on drift
+        run: |
+          git diff --exit-code -- API_README.md \
+            || (echo "Docs stale — run docusnap generate and commit." && exit 1)
